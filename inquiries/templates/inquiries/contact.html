@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Contact & devis — {{ company_name }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <p class="eyebrow">ÉCHANGEONS</p>
+  <h1 class="fw-bold">Contactez-nous</h1>
+  <p class="lead">Décrivez votre besoin de transport ou de livraison : nous vous répondons rapidement avec un devis gratuit.</p>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-4 order-lg-2">
+      <div class="feature-card">
+        <h2 class="h5 mb-3">Nos coordonnées</h2>
+        <p class="mb-2">📞 <a href="tel:{{ company_phone_link }}">{{ company_phone }}</a></p>
+        <p class="mb-2">✉️ <a href="mailto:{{ company_email }}">{{ company_email }}</a></p>
+        <p class="mb-2">📍 {{ company_address }}</p>
+        <p class="mb-0">🕒 Disponible 7j/7, sans contrainte horaire.</p>
+      </div>
+    </div>
+    <div class="col-lg-8 order-lg-1">
+      <form method="post" class="card card-body shadow-sm contact-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        {% if form.errors %}<div class="alert alert-danger" role="alert">Veuillez corriger les champs signalés ci-dessous.</div>{% endif %}
+        <div class="hp-field" aria-hidden="true">{{ form.website }}</div>
+        <div class="row g-3">
+          <div class="col-md-6">{% include "inquiries/_field.html" with field=form.last_name required=True %}</div>
+          <div class="col-md-6">{% include "inquiries/_field.html" with field=form.first_name required=True %}</div>
+          <div class="col-md-6">{% include "inquiries/_field.html" with field=form.phone required=True %}</div>
+          <div class="col-md-6">{% include "inquiries/_field.html" with field=form.email required=True %}</div>
+          <div class="col-12">{% include "inquiries/_field.html" with field=form.pickup_address required=True %}</div>
+          <div class="col-12">{% include "inquiries/_field.html" with field=form.delivery_address required=True %}</div>
+          <div class="col-md-6">{% include "inquiries/_field.html" with field=form.delivery_date required=True %}</div>
+          <div class="col-md-6">{% include "inquiries/_field.html" with field=form.prestation %}</div>
+          <div class="col-12">{% include "inquiries/_field.html" with field=form.message %}</div>
+        </div>
+        <p class="small text-secondary mt-3 mb-2"><span class="req">*</span> Champs obligatoires</p>
+        <button type="submit" class="btn btn-primary btn-lg">Envoyer ma demande</button>
+        <small class="text-secondary mt-2">Les informations fournies sont utilisées uniquement pour traiter votre demande.</small>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

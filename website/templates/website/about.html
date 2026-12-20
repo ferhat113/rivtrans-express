@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}À propos — {{ company_name }}{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <p class="eyebrow">QUI SOMMES-NOUS ?</p>
+  <h1 class="fw-bold">À propos de {{ company_name }}</h1>
+  <div class="row g-5 mt-1">
+    <div class="col-lg-7">
+      <p class="lead">{{ company_name }} est une entreprise de transport routier de marchandises basée à Peymeinade (Alpes-Maritimes), au service des particuliers et des professionnels.</p>
+      <p>Spécialisée dans le transport léger (véhicules jusqu'à 3,5 t), l'entreprise propose une prestation de proximité, réactive et sur mesure : un seul interlocuteur, de la prise de contact jusqu'à la livraison.</p>
+
+      <h2 class="h4 fw-bold mt-4">Nos activités</h2>
+      <ul class="check-list">{% for a in company_activities %}<li>{{ a }}</li>{% endfor %}</ul>
+
+      <h2 class="h4 fw-bold mt-4">Une zone d'intervention étendue</h2>
+      <p>Basé à Peymeinade, j'interviens sur <strong>tout le 06</strong> et <strong>l'est du Var</strong>, ainsi que sur <strong>tout le territoire national</strong>.</p>
+
+      <h2 class="h4 fw-bold mt-4">Une disponibilité maximale</h2>
+      <p>Que ce soit pour une <strong>tournée régulière</strong>, une livraison <strong>express</strong> ou un <strong>remplacement</strong> (pics d'activité, vacances…), je suis disponible <strong>7j/7</strong>, sans contrainte horaire.</p>
+
+      <a class="btn btn-primary btn-lg mt-3" href="{% url 'inquiries:contact' %}">Demander un devis gratuit</a>
+    </div>
+    <div class="col-lg-5">
+      <div class="feature-card">
+        <h2 class="h5 mb-3">Informations légales</h2>
+        <dl class="info-list mb-0">
+          <dt>Dénomination sociale</dt><dd>{{ company_name }}</dd>
+          <dt>SIREN</dt><dd>{{ company_siren }}</dd>
+          <dt>N° de TVA</dt><dd>{{ company_vat }}</dd>
+          <dt>Adresse</dt><dd>{{ company_address }}</dd>
+          <dt>E-mail</dt><dd><a href="mailto:{{ company_email }}">{{ company_email }}</a></dd>
+          <dt>Téléphone</dt><dd><a href="tel:{{ company_phone_link }}">{{ company_phone }}</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

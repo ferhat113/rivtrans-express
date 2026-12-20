@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Mentions légales — {{ company_name }}{% endblock %}
+{% block content %}
+<section class="container py-5 content-narrow">
+  <p class="eyebrow">INFORMATIONS LÉGALES</p>
+  <h1 class="fw-bold">Mentions légales</h1>
+  <h2 class="h5 fw-bold mt-4">Éditeur du site</h2>
+  <dl class="info-list">
+    <dt>Dénomination sociale</dt><dd>{{ company_name }}</dd>
+    <dt>SIREN</dt><dd>{{ company_siren }}</dd>
+    <dt>N° de TVA intracommunautaire</dt><dd>{{ company_vat }}</dd>
+    <dt>Adresse</dt><dd>{{ company_address }}</dd>
+    <dt>E-mail</dt><dd>{{ company_email }}</dd>
+    <dt>Téléphone</dt><dd>{{ company_phone }}</dd>
+  </dl>
+  <h2 class="h5 fw-bold mt-4">Activités</h2>
+  <ul>{% for a in company_activities %}<li>{{ a }}</li>{% endfor %}</ul>
+  <h2 class="h5 fw-bold mt-4">Données personnelles</h2>
+  <p>Les informations saisies dans le formulaire de contact (nom, prénom, téléphone, e-mail, adresses et date de livraison) sont utilisées uniquement pour traiter votre demande. Vous pouvez demander leur consultation, rectification ou suppression en écrivant à <a href="mailto:{{ company_email }}">{{ company_email }}</a>.</p>
+</section>
+{% endblock %}

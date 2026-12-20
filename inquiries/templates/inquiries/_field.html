@@ -1,0 +1,3 @@
+<label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}{% if required %} <span class="req" title="Obligatoire">*</span>{% endif %}</label>
+{{ field }}
+{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}

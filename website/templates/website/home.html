@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ company_name }} — Transport et livraison à Peymeinade, dans le 06 et partout en France{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-lg-6">
+        <p class="eyebrow">PEYMEINADE · ALPES-MARITIMES · EST DU VAR · FRANCE ENTIÈRE</p>
+        <h1 class="display-5 fw-bold">Votre transport,<br><span>notre engagement.</span></h1>
+        <p class="lead mt-3">Transport routier de marchandises jusqu'à 3,5 t : tournées régulières, livraisons express, remplacements et location de véhicules utilitaires avec chauffeur.</p>
+        <p class="fw-semibold text-primary">Disponible 7j/7, sans contrainte horaire.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="{% url 'inquiries:contact' %}">Demander un devis gratuit</a>
+          <a class="btn btn-outline-primary btn-lg" href="tel:{{ company_phone_link }}">📞 {{ company_phone }}</a>
+        </div>
+      </div>
+      <div class="col-lg-6 mt-4 mt-lg-0">
+        <a href="{% url 'website:home' %}" class="hero-logo d-block"><img src="{% static 'img/logo.jpg' %}" alt="{{ company_name }}" class="img-fluid" width="1248" height="832"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="text-center mb-4"><p class="eyebrow">NOS PRESTATIONS</p><h2 class="fw-bold">Une solution pour chaque besoin</h2></div>
+  <div class="row g-4 justify-content-center">
+    {% for p in prestations %}
+    <div class="col-md-6 col-lg-4"><div class="feature-card"><div class="feature-icon" aria-hidden="true">{{ p.icon }}</div><h3 class="h5">{{ p.title }}</h3><p>{{ p.text }}</p></div></div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4"><a class="btn btn-outline-primary" href="{% url 'website:services' %}">Voir tous nos services</a></div>
+</section>
+
+<section class="container py-4">
+  <div class="zone-band">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <p class="eyebrow text-white-50">ZONE D'INTERVENTION</p>
+        <h2 class="h3 fw-bold">Basé à Peymeinade, partout où vous en avez besoin</h2>
+        <p class="mb-0">J'interviens sur tout le 06 et l'est du Var, ainsi que sur tout le territoire national — pour une tournée régulière, une livraison express ou un remplacement (pics d'activité, vacances…).</p>
+      </div>
+      <div class="col-lg-4 text-lg-end"><a class="btn btn-light btn-lg fw-semibold" href="{% url 'inquiries:contact' %}">Nous contacter</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

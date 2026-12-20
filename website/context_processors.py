@@ -1,0 +1,27 @@
+import os
+
+
+def company_settings(request):
+    """Informations de l'entreprise disponibles dans tous les templates.
+
+    Chaque valeur peut être surchargée par une variable d'environnement.
+    """
+    phone = os.getenv("COMPANY_PHONE", "0663185351")
+    digits = "".join(c for c in phone if c.isdigit())
+    phone_display = " ".join(digits[i:i + 2] for i in range(0, len(digits), 2)) if len(digits) == 10 else phone
+    phone_intl = "+33" + digits[1:] if len(digits) == 10 and digits.startswith("0") else digits
+    return {
+        "company_name": os.getenv("COMPANY_NAME", "RivTrans express"),
+        "company_email": os.getenv("COMPANY_EMAIL", "Rivtransexpress06@gmail.com"),
+        "company_phone": phone_display,
+        "company_phone_link": phone_intl,
+        "company_siren": os.getenv("COMPANY_SIREN", "107596413"),
+        "company_vat": os.getenv("COMPANY_VAT", "FR23 107596413"),
+        "company_address": os.getenv("COMPANY_ADDRESS", "28 Avenue Charles Frédéric Gerhardt, 06530 Peymeinade"),
+        "company_activities": [
+            "Transport routier de marchandises pour compte d'autrui",
+            "Activités de déménagement",
+            "Livraison, acheminement, distribution et messagerie de colis et marchandises",
+            "Location de véhicules utilitaires avec ou sans chauffeur",
+        ],
+    }
