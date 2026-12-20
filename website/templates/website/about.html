@@ -6,8 +6,8 @@
   <h1 class="fw-bold">À propos de {{ company_name }}</h1>
   <div class="row g-5 mt-1">
     <div class="col-lg-7">
-      <p class="lead">{{ company_name }} est une {{ company_legal_form }} ({{ company_legal_form_long|lower }}) de transport routier de marchandises basée à Peymeinade (Alpes-Maritimes), au service des particuliers et des professionnels.</p>
-      <p>Spécialisée dans le transport léger, avec un véhicule utilitaire d'une capacité de {{ vehicle_capacity }} et d'une charge utile de {{ vehicle_payload }}, l'entreprise propose une prestation de proximité, réactive et sur mesure : un seul interlocuteur, de la prise de contact jusqu'à la livraison.</p>
+      {% include "website/_presentation.html" %}
+      <p class="mt-4">Spécialisée dans le transport léger, l'entreprise dispose d'un véhicule utilitaire d'une capacité de {{ vehicle_capacity }} et d'une charge utile de {{ vehicle_payload }}.</p>
 
       <h2 class="h4 fw-bold mt-4">Nos activités</h2>
       <ul class="check-list">{% for a in company_activities %}<li>{{ a }}</li>{% endfor %}</ul>
@@ -18,7 +18,6 @@
       <h2 class="h4 fw-bold mt-4">Une disponibilité maximale</h2>
       <p>Que ce soit pour une <strong>tournée régulière</strong>, une livraison <strong>express</strong> ou un <strong>remplacement</strong> (pics d'activité, vacances…), je suis disponible <strong>7j/7</strong>, sans contrainte horaire.</p>
 
-      <a class="btn btn-primary btn-lg mt-3" href="{% url 'inquiries:contact' %}">Demander un devis gratuit</a>
     </div>
     <div class="col-lg-5">
       <div class="feature-card">

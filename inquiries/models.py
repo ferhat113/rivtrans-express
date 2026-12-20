@@ -8,7 +8,6 @@ class ContactMessage(models.Model):
         MESSAGERIE = "messagerie", "Messagerie et distribution"
         DEMENAGEMENT = "demenagement", "Petit déménagement"
         LOCATION_AVEC = "location_avec", "Location avec chauffeur"
-        LOCATION_SANS = "location_sans", "Location sans chauffeur"
         AUTRES = "autres", "Autres"
 
     last_name = models.CharField("Nom", max_length=80)

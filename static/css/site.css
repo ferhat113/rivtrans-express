@@ -55,3 +55,6 @@ a { color: var(--rt-blue); }
 
 .vehicle-band { border: 1px solid #dce8f5; background: var(--rt-pale); border-radius: 1.2rem; padding: 1.5rem; }
 .vehicle-figure { font-size: 2rem; font-weight: 800; color: var(--rt-blue); line-height: 1.1; }
+
+.presentation { background: #fff; border: 1px solid #dce8f5; border-left: 5px solid var(--rt-blue); border-radius: 1.1rem; padding: 2rem; box-shadow: 0 12px 35px rgba(11,36,64,.07); }
+.presentation-sub { color: var(--rt-blue); font-weight: 700; font-size: 1.1rem; }
