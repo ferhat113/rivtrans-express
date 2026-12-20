@@ -52,3 +52,6 @@ a { color: var(--rt-blue); }
 .req { color: #d62828; font-weight: 700; }
 .field-error { color: #d62828; font-size: .85rem; margin-top: .25rem; }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.vehicle-band { border: 1px solid #dce8f5; background: var(--rt-pale); border-radius: 1.2rem; padding: 1.5rem; }
+.vehicle-figure { font-size: 2rem; font-weight: 800; color: var(--rt-blue); line-height: 1.1; }

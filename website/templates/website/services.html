@@ -4,12 +4,14 @@
 <section class="container py-5">
   <p class="eyebrow">NOS PRESTATIONS</p>
   <h1 class="fw-bold">Nos services</h1>
-  <p class="lead">Transport de marchandises en véhicule léger (3,5 t), pour les particuliers comme pour les professionnels.</p>
+  <p class="lead">Transport de marchandises en véhicule utilitaire léger, pour les particuliers comme pour les professionnels.</p>
   <div class="row g-4 mt-2">
     {% for p in prestations %}
     <div class="col-md-6 col-lg-4"><div class="feature-card"><div class="feature-icon" aria-hidden="true">{{ p.icon }}</div><h2 class="h5">{{ p.title }}</h2><p>{{ p.text }}</p></div></div>
     {% endfor %}
   </div>
+  <h2 class="h4 fw-bold mt-5">Notre véhicule</h2>
+  <p>Véhicule utilitaire d'une <strong>capacité de {{ vehicle_capacity }}</strong> et d'une <strong>charge utile de {{ vehicle_payload }}</strong>.</p>
   <h2 class="h4 fw-bold mt-5">Nos activités</h2>
   <ul class="check-list">{% for a in company_activities %}<li>{{ a }}</li>{% endfor %}</ul>
   <p class="mt-4">Tournée régulière, livraison express ou remplacement (pics d'activité, vacances…) : <strong>disponible 7j/7, sans contrainte horaire</strong>.</p>

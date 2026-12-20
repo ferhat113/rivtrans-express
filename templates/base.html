@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{% block meta_description %}{{ company_name }} — transport routier de marchandises, livraison express, tournées régulières et location de véhicules utilitaires avec chauffeur. Basé à Peymeinade, interventions dans le 06, l'est du Var et toute la France, 7j/7.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}{{ company_name }} — transport routier de marchandises, livraison express, tournées régulières et location de véhicules utilitaires avec ou sans chauffeur. Basé à Peymeinade, interventions dans le 06, l'est du Var et toute la France, 7j/7.{% endblock %}">
   <meta name="theme-color" content="#0a4fb3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ company_name }} — Transport & livraison">
@@ -43,7 +43,7 @@
     <div class="row g-4">
       <div class="col-md-4">
         <strong class="fs-5">{{ company_name }}</strong>
-        <p class="mb-1 small mt-2">Transport routier de marchandises — 3,5 t.</p>
+        <p class="mb-1 small mt-2">{{ company_legal_form }} — Transport routier de marchandises.</p>
         <p class="mb-0 small">Disponible 7j/7, sans contrainte horaire.</p>
       </div>
       <div class="col-md-4 small">
@@ -52,13 +52,14 @@
         <p class="mb-0">✉️ <a href="mailto:{{ company_email }}">{{ company_email }}</a></p>
       </div>
       <div class="col-md-4 small">
+        <p class="mb-1">Forme juridique : {{ company_legal_form }}</p>
         <p class="mb-1">SIREN : {{ company_siren }}</p>
         <p class="mb-1">N° TVA : {{ company_vat }}</p>
         <p class="mb-0"><a href="{% url 'website:legal' %}">Mentions légales</a></p>
       </div>
     </div>
     <hr class="footer-sep">
-    <div class="small text-center">© {% now "Y" %} {{ company_name }} — Tous droits réservés</div>
+    <div class="small text-center">© {% now "Y" %} {{ company_name }} {{ company_legal_form }} — Tous droits réservés</div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

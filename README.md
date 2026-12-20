@@ -1,12 +1,12 @@
 # RivTrans express — site vitrine Django
 
-Site vitrine de **RivTrans express** (transport routier de marchandises 3,5 t, Peymeinade — 06, est du Var, France entière).
+Site vitrine de **RivTrans express** (SARL — transport routier de marchandises, véhicule 4 m³ / 650 kg, Peymeinade — 06, est du Var, France entière).
 
 ## Contenu
 - Pages publiques : accueil, à propos, services, contact (formulaire de demande / devis), mentions légales.
 - Logo cliquable dans la barre du haut : retour à la page d'accueil.
 - Barre du haut et pied de page en bleu.
-- Formulaire de contact : champs obligatoires marqués d'un `*` (Nom, Prénom, Téléphone, E-mail, Adresse d'enlèvement, Adresse de livraison, Date de livraison), texte d'aide dans chaque champ, choix de la prestation (Transport express, Tournée régulière, Livraison sur site, Logistique, Location avec chauffeur).
+- Formulaire de contact : champs obligatoires marqués d'un `*` (Nom, Prénom, Téléphone, E-mail, Adresse d'enlèvement, Adresse de livraison, Date de livraison), texte d'aide dans chaque champ, choix de la prestation (Transport express, Tournée régulière, Messagerie et distribution, Petit déménagement, Location avec chauffeur, Location sans chauffeur, Autres).
 - Les demandes sont enregistrées en base (Django Admin → « Demandes de contact ») et notifiées par e-mail à `Rivtransexpress06@gmail.com`.
 - La partie « suivi de colis » a été retirée.
 

@@ -5,9 +5,11 @@ class ContactMessage(models.Model):
     class Prestation(models.TextChoices):
         EXPRESS = "express", "Transport express"
         TOURNEE = "tournee", "Tournée régulière"
-        SITE = "site", "Livraison sur site"
-        LOGISTIQUE = "logistique", "Logistique"
-        LOCATION = "location", "Location avec chauffeur"
+        MESSAGERIE = "messagerie", "Messagerie et distribution"
+        DEMENAGEMENT = "demenagement", "Petit déménagement"
+        LOCATION_AVEC = "location_avec", "Location avec chauffeur"
+        LOCATION_SANS = "location_sans", "Location sans chauffeur"
+        AUTRES = "autres", "Autres"
 
     last_name = models.CharField("Nom", max_length=80)
     first_name = models.CharField("Prénom", max_length=80)

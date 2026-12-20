@@ -6,8 +6,8 @@
   <h1 class="fw-bold">À propos de {{ company_name }}</h1>
   <div class="row g-5 mt-1">
     <div class="col-lg-7">
-      <p class="lead">{{ company_name }} est une entreprise de transport routier de marchandises basée à Peymeinade (Alpes-Maritimes), au service des particuliers et des professionnels.</p>
-      <p>Spécialisée dans le transport léger (véhicules jusqu'à 3,5 t), l'entreprise propose une prestation de proximité, réactive et sur mesure : un seul interlocuteur, de la prise de contact jusqu'à la livraison.</p>
+      <p class="lead">{{ company_name }} est une {{ company_legal_form }} ({{ company_legal_form_long|lower }}) de transport routier de marchandises basée à Peymeinade (Alpes-Maritimes), au service des particuliers et des professionnels.</p>
+      <p>Spécialisée dans le transport léger, avec un véhicule utilitaire d'une capacité de {{ vehicle_capacity }} et d'une charge utile de {{ vehicle_payload }}, l'entreprise propose une prestation de proximité, réactive et sur mesure : un seul interlocuteur, de la prise de contact jusqu'à la livraison.</p>
 
       <h2 class="h4 fw-bold mt-4">Nos activités</h2>
       <ul class="check-list">{% for a in company_activities %}<li>{{ a }}</li>{% endfor %}</ul>
@@ -25,6 +25,7 @@
         <h2 class="h5 mb-3">Informations légales</h2>
         <dl class="info-list mb-0">
           <dt>Dénomination sociale</dt><dd>{{ company_name }}</dd>
+          <dt>Forme juridique</dt><dd>{{ company_legal_form }} — {{ company_legal_form_long }}</dd>
           <dt>SIREN</dt><dd>{{ company_siren }}</dd>
           <dt>N° de TVA</dt><dd>{{ company_vat }}</dd>
           <dt>Adresse</dt><dd>{{ company_address }}</dd>
