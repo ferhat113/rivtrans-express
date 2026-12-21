@@ -1,0 +1,38 @@
+# Caddy : HTTPS automatique (Let's Encrypt) + reverse proxy vers Django (gunicorn).
+# DOMAIN vient du fichier .env (ex. DOMAIN=www.mon-domaine.fr).
+#   - Domaine public : Caddy obtient et renouvelle seul le certificat (ports 80 et 443 ouverts,
+#     DNS du domaine pointant vers le serveur).
+#   - DOMAIN=localhost : test local avec un certificat interne de Caddy (le navigateur affichera
+#     un avertissement tant que l'autorité locale n'est pas approuvée).
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	# Caddy remplace X-Forwarded-For / X-Forwarded-Proto par les vraies valeurs du client :
+	# Django peut s'y fier (voir DJANGO_BEHIND_PROXY).
+	reverse_proxy web:8000 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-For {remote_host}
+	}
+
+	# Limite la taille des requêtes (le formulaire n'envoie que du texte).
+	request_body {
+		max_size 1MB
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+	}
+
+	# Optionnel : restreindre l'administration à vos adresses IP.
+	# Remplacez /gestion-xxxx* par la valeur de DJANGO_ADMIN_URL, puis décommentez.
+	# @admin_interdit {
+	#	path /gestion-xxxx*
+	#	not remote_ip 203.0.113.10
+	# }
+	# respond @admin_interdit "Accès refusé" 403
+
+	log {
+		output stdout
+	}
+}
